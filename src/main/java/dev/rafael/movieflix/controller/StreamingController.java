@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/movieflix/streaming")
+@RequestMapping("/flix/streaming")
 @RequiredArgsConstructor
 public class StreamingController {
 
