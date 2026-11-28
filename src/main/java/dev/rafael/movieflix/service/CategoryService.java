@@ -12,21 +12,21 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class CategoryService {
 
-	private final CategoryRepository repository;
+	private final CategoryRepository categoryRepository;
 
 	public List<Category> findAll() {
-		return repository.findAll();
+		return categoryRepository.findAll();
 	}
 
 	public Optional<Category> findById(Long id) {
-		return repository.findById(id);
+		return categoryRepository.findById(id);
 	}
 
 	public Category saveCategory(Category category) {
-		return repository.save(category);
+		return categoryRepository.save(category);
 	}
 
 	public void deleteCategory(Long id) {
-		repository.deleteById(id);
+		categoryRepository.deleteById(id);
 	}
 }
