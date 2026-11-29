@@ -1,6 +1,7 @@
 package dev.rafael.movieflix.service;
 
 import dev.rafael.movieflix.entity.Category;
+import dev.rafael.movieflix.entity.Streaming;
 import dev.rafael.movieflix.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,11 +23,23 @@ public class CategoryService {
 		return categoryRepository.findById(id);
 	}
 
-	public Category saveCategory(Category category) {
+	public Category save(Category category) {
 		return categoryRepository.save(category);
 	}
 
-	public void deleteCategory(Long id) {
+	public void delete(Long id) {
 		categoryRepository.deleteById(id);
+	}
+
+	public Optional<Category> update(Long categoryId, Category updateCategory) {
+		Optional<Category> optionalCategory = categoryRepository.findById(categoryId);
+		if (optionalCategory.isPresent()) {
+			Category category = optionalCategory.get();
+			category.setName(updateCategory.getName());
+
+			categoryRepository.save(category);
+			return Optional.of(category);
+		}
+		return Optional.empty();
 	}
 }

@@ -22,11 +22,23 @@ public class StreamingService {
 		return streamingRepository.findById(id);
 	}
 
-	public Streaming saveStreaming(Streaming streaming) {
+	public Streaming save(Streaming streaming) {
 		return streamingRepository.save(streaming);
 	}
 
-	public void deleteStreaming(Long id) {
+	public void delete(Long id) {
 		streamingRepository.deleteById(id);
+	}
+
+	public Optional<Streaming> update(Long streamingId, Streaming updateStreaming) {
+		Optional<Streaming> optionalStreaming = streamingRepository.findById(streamingId);
+		if (optionalStreaming.isPresent()) {
+			Streaming streaming = optionalStreaming.get();
+			streaming.setName(updateStreaming.getName());
+
+			streamingRepository.save(streaming);
+			return Optional.of(streaming);
+		}
+		return Optional.empty();
 	}
 }

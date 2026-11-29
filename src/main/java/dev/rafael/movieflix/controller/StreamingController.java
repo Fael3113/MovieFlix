@@ -20,7 +20,7 @@ public class StreamingController {
 	private final StreamingService streamingService;
 
 	@GetMapping()
-	public ResponseEntity<List<StreamingResponse>> getAllStreamings() {
+	public ResponseEntity<List<StreamingResponse>> getAll() {
 		List<StreamingResponse> streamings = streamingService.findAll()
 				.stream()
 				.map(StreamingMapper::toStreamingResponse)
@@ -29,22 +29,29 @@ public class StreamingController {
 	}
 
 	@PostMapping()
-	public ResponseEntity<StreamingResponse> saveStreaming(@RequestBody StreamingRequest request) {
+	public ResponseEntity<StreamingResponse> save(@RequestBody StreamingRequest request) {
 		Streaming newStreaming = StreamingMapper.toStreaming(request);
-		Streaming savedStreaming = streamingService.saveStreaming(newStreaming);
+		Streaming savedStreaming = streamingService.save(newStreaming);
 		return ResponseEntity.status(HttpStatus.CREATED).body(StreamingMapper.toStreamingResponse(savedStreaming));
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<StreamingResponse> getStreamingById(@PathVariable Long id) {
+	public ResponseEntity<StreamingResponse> getById(@PathVariable Long id) {
 		return streamingService.findById(id)
 				.map(streaming -> ResponseEntity.ok(StreamingMapper.toStreamingResponse(streaming)))
 				.orElse(ResponseEntity.notFound().build());
 	}
 
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deleteStreamingById(@PathVariable Long id) {
-		streamingService.deleteStreaming(id);
+	public ResponseEntity<Void> deleteById(@PathVariable Long id) {
+		streamingService.delete(id);
 		return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+	}
+
+	@PutMapping("/{id}")
+	public ResponseEntity<StreamingResponse> update(@PathVariable Long id, @RequestBody StreamingRequest request) {
+		return streamingService.update(id, StreamingMapper.toStreaming(request))
+				.map(streaming -> ResponseEntity.ok(StreamingMapper.toStreamingResponse(streaming)))
+				.orElse(ResponseEntity.notFound().build());
 	}
 }
