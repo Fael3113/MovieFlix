@@ -20,7 +20,7 @@ public class MovieController {
 	private  final MovieService movieService;
 
 	@GetMapping
-	public ResponseEntity<List<MovieResponse>> getAllMovies(){
+	public ResponseEntity<List<MovieResponse>> getAll(){
 		List<MovieResponse> movies = movieService.findAll()
 				.stream()
 				.map(MovieMapper::toMovieResponse)
@@ -29,26 +29,26 @@ public class MovieController {
 	}
 
 	@PostMapping
-	public ResponseEntity<MovieResponse> saveMovie(@RequestBody MovieRequest movieRequest){
-		Movie savedMovie = movieService.saveMovie(MovieMapper.toMovie(movieRequest));
+	public ResponseEntity<MovieResponse> save(@RequestBody MovieRequest movieRequest){
+		Movie savedMovie = movieService.save(MovieMapper.toMovie(movieRequest));
 		return ResponseEntity.ok(MovieMapper.toMovieResponse(savedMovie));
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<MovieResponse> getMovieById(@PathVariable Long id){
+	public ResponseEntity<MovieResponse> getById(@PathVariable Long id){
 		return movieService.findById(id)
 				.map(movie -> ResponseEntity.ok(MovieMapper.toMovieResponse(movie)))
 				.orElse(ResponseEntity.notFound().build());
 	}
 
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deleteMovie(@PathVariable Long id){
-		movieService.deleteMovie(id);
+	public ResponseEntity<Void> delete(@PathVariable Long id){
+		movieService.delete(id);
 		return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<MovieResponse> updateMovie(@PathVariable Long id, @RequestBody MovieRequest movieRequest){
+	public ResponseEntity<MovieResponse> update(@PathVariable Long id, @RequestBody MovieRequest movieRequest){
 		return movieService.update(id, MovieMapper.toMovie(movieRequest))
 				.map(movie -> ResponseEntity.ok(MovieMapper.toMovieResponse(movie)))
 				.orElse(ResponseEntity.notFound().build());

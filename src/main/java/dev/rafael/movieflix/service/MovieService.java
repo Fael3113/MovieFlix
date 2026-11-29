@@ -27,13 +27,13 @@ public class MovieService {
 		return movieRepository.findById(id);
 	}
 
-	public Movie saveMovie(Movie movie){
+	public Movie save(Movie movie){
 		movie.setCategories(this.findCategories(movie.getCategories()));
 		movie.setStreamings(this.findStreamings(movie.getStreamings()));
 		return movieRepository.save(movie);
 	}
 
-	public void deleteMovie(Long id){
+	public void delete(Long id){
 		movieRepository.deleteById(id);
 	}
 
