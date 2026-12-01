@@ -8,10 +8,10 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class StreamingMapper {
 
-	public static Streaming toStreaming(StreamingRequest streamingRequest) {
+	public static Streaming toStreaming(StreamingRequest request) {
 		return Streaming
 				.builder()
-				.name(streamingRequest.name())
+				.name(request.name())
 				.build();
 	}
 

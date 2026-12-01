@@ -8,10 +8,10 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class CategoryMapper {
 
-	public static Category toCategory(CategoryRequest categoryRequest) {
+	public static Category toCategory(CategoryRequest request) {
 		return Category
 				.builder()
-				.name(categoryRequest.name())
+				.name(request.name())
 				.build();
 	}
 

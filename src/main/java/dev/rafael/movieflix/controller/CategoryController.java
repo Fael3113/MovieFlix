@@ -30,8 +30,7 @@ public class CategoryController {
 
 	@PostMapping()
 	public ResponseEntity<CategoryResponse> save(@RequestBody CategoryRequest request) {
-		Category newCategory = CategoryMapper.toCategory(request);
-		Category savedCategory = categoryService.save(newCategory);
+		Category savedCategory = categoryService.save(CategoryMapper.toCategory(request));
 		return ResponseEntity.status(HttpStatus.CREATED).body(CategoryMapper.toCategoryResponse(savedCategory));
 	}
 

@@ -14,21 +14,21 @@ import java.util.List;
 @UtilityClass
 public class MovieMapper {
 	
-	public static Movie toMovie(MovieRequest movieRequest){
+	public static Movie toMovie(MovieRequest request){
 
-		List<Category> categories = movieRequest.categories().stream()
+		List<Category> categories = request.categories().stream()
 				.map(categoryId -> Category.builder().id(categoryId).build())
 				.toList();
 
-		List<Streaming> streamings = movieRequest.streamings().stream()
+		List<Streaming> streamings = request.streamings().stream()
 				.map(streamingId -> Streaming.builder().id(streamingId).build())
 				.toList();
 
 		return Movie.builder()
-				.title(movieRequest.title())
-				.description(movieRequest.description())
-				.releaseDate(movieRequest.releaseDate())
-				.rating(movieRequest.rating())
+				.title(request.title())
+				.description(request.description())
+				.releaseDate(request.releaseDate())
+				.rating(request.rating())
 				.categories(categories)
 				.streamings(streamings)
 				.build();
