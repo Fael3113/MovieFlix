@@ -55,11 +55,19 @@ public class MovieController {
 				.orElse(ResponseEntity.notFound().build());
 	}
 
-	@GetMapping("/search")
+	@GetMapping(value = "/search", params = "category")
 	public ResponseEntity<List<MovieResponse>> getByCategory(@RequestParam Long category){
 		List<MovieResponse> moviesByCategories  = movieService.findByCategory(category).stream()
 				.map(MovieMapper::toMovieResponse)
 				.toList();
 		return ResponseEntity.ok(moviesByCategories);
+	}
+
+	@GetMapping(value = "/search", params = "streaming")
+	public ResponseEntity<List<MovieResponse>> getByStreaming(@RequestParam Long streaming){
+		List<MovieResponse> movieByStreamings = movieService.findByStreaming(streaming).stream()
+				.map(MovieMapper::toMovieResponse)
+				.toList();
+		return ResponseEntity.ok(movieByStreamings);
 	}
 }

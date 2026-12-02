@@ -64,6 +64,10 @@ public class MovieService {
 		return movieRepository.findMovieByCategoriesIn(List.of(Category.builder().id(categoryId).build()));
 	}
 
+	public List<Movie> findByStreaming(Long streamingId){
+		return movieRepository.findMovieByStreamingsIn(List.of(Streaming.builder().id(streamingId).build()));
+	}
+
 	private List<Category> findCategories(List<Category> categories){
 		List<Category> categoriesFound = new ArrayList<>();
 		categories.forEach(category -> {
