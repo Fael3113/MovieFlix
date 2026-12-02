@@ -2,6 +2,7 @@ package dev.rafael.movieflix.controller;
 
 import dev.rafael.movieflix.controller.request.StreamingRequest;
 import dev.rafael.movieflix.controller.response.StreamingResponse;
+import dev.rafael.movieflix.docs.StreamingControllerDoc;
 import dev.rafael.movieflix.entity.Streaming;
 import dev.rafael.movieflix.mapper.StreamingMapper;
 import dev.rafael.movieflix.service.StreamingService;
@@ -16,7 +17,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/flix/streaming")
 @RequiredArgsConstructor
-public class StreamingController {
+public class StreamingController implements StreamingControllerDoc {
 
 	private final StreamingService streamingService;
 

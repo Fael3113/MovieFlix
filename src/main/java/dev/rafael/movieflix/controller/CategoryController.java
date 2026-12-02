@@ -17,7 +17,7 @@ import java.util.List;
 @RestController()
 @RequestMapping("/flix/category")
 @RequiredArgsConstructor
-public class CategoryController implements CategoryControllerDoc{
+public class CategoryController implements CategoryControllerDoc {
 
 	private final CategoryService categoryService;
 
