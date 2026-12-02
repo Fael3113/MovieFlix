@@ -6,7 +6,8 @@ import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 import java.util.List;
 
-public record MovieRequest(@NotBlank(message = "Título do filme é obrigatório.") String title,
+public record MovieRequest(@NotBlank(message = "Título do filme é obrigatório")
+                           String title,
                            String description,
                            //pattern para o padrão brasileiro de data
                            @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")

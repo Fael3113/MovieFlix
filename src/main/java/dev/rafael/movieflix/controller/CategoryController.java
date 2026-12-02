@@ -2,6 +2,7 @@ package dev.rafael.movieflix.controller;
 
 import dev.rafael.movieflix.controller.request.CategoryRequest;
 import dev.rafael.movieflix.controller.response.CategoryResponse;
+import dev.rafael.movieflix.docs.CategoryControllerDoc;
 import dev.rafael.movieflix.entity.Category;
 import dev.rafael.movieflix.mapper.CategoryMapper;
 import dev.rafael.movieflix.service.CategoryService;
@@ -16,7 +17,7 @@ import java.util.List;
 @RestController()
 @RequestMapping("/flix/category")
 @RequiredArgsConstructor
-public class CategoryController {
+public class CategoryController implements CategoryControllerDoc{
 
 	private final CategoryService categoryService;
 
