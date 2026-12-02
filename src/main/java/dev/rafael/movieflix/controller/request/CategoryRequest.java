@@ -1,4 +1,6 @@
 package dev.rafael.movieflix.controller.request;
 
-public record CategoryRequest (String name) {
+import jakarta.validation.constraints.NotBlank;
+
+public record CategoryRequest (@NotBlank(message = "Nome da categoria é obrigatória.")String name) {
 }

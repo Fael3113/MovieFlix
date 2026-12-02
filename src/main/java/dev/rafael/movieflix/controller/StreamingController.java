@@ -5,6 +5,7 @@ import dev.rafael.movieflix.controller.response.StreamingResponse;
 import dev.rafael.movieflix.entity.Streaming;
 import dev.rafael.movieflix.mapper.StreamingMapper;
 import dev.rafael.movieflix.service.StreamingService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class StreamingController {
 	}
 
 	@PostMapping()
-	public ResponseEntity<StreamingResponse> save(@RequestBody StreamingRequest request) {
+	public ResponseEntity<StreamingResponse> save(@Valid @RequestBody StreamingRequest request) {
 		Streaming savedStreaming = streamingService.save(StreamingMapper.toStreaming(request));
 		return ResponseEntity.status(HttpStatus.CREATED).body(StreamingMapper.toStreamingResponse(savedStreaming));
 	}
@@ -48,7 +49,7 @@ public class StreamingController {
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<StreamingResponse> update(@PathVariable Long id, @RequestBody StreamingRequest request) {
+	public ResponseEntity<StreamingResponse> update(@PathVariable Long id, @Valid @RequestBody StreamingRequest request) {
 		return streamingService.update(id, StreamingMapper.toStreaming(request))
 				.map(streaming -> ResponseEntity.ok(StreamingMapper.toStreamingResponse(streaming)))
 				.orElse(ResponseEntity.notFound().build());

@@ -5,6 +5,7 @@ import dev.rafael.movieflix.controller.response.MovieResponse;
 import dev.rafael.movieflix.entity.Movie;
 import dev.rafael.movieflix.mapper.MovieMapper;
 import dev.rafael.movieflix.service.MovieService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class MovieController {
 	}
 
 	@PostMapping
-	public ResponseEntity<MovieResponse> save(@RequestBody MovieRequest movieRequest){
+	public ResponseEntity<MovieResponse> save(@Valid @RequestBody MovieRequest movieRequest){
 		Movie savedMovie = movieService.save(MovieMapper.toMovie(movieRequest));
 		return ResponseEntity.ok(MovieMapper.toMovieResponse(savedMovie));
 	}
@@ -48,7 +49,7 @@ public class MovieController {
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<MovieResponse> update(@PathVariable Long id, @RequestBody MovieRequest movieRequest){
+	public ResponseEntity<MovieResponse> update(@PathVariable Long id, @Valid @RequestBody MovieRequest movieRequest){
 		return movieService.update(id, MovieMapper.toMovie(movieRequest))
 				.map(movie -> ResponseEntity.ok(MovieMapper.toMovieResponse(movie)))
 				.orElse(ResponseEntity.notFound().build());

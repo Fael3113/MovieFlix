@@ -5,6 +5,7 @@ import dev.rafael.movieflix.controller.response.CategoryResponse;
 import dev.rafael.movieflix.entity.Category;
 import dev.rafael.movieflix.mapper.CategoryMapper;
 import dev.rafael.movieflix.service.CategoryService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class CategoryController {
 	}
 
 	@PostMapping()
-	public ResponseEntity<CategoryResponse> save(@RequestBody CategoryRequest request) {
+	public ResponseEntity<CategoryResponse> save(@Valid @RequestBody CategoryRequest request) {
 		Category savedCategory = categoryService.save(CategoryMapper.toCategory(request));
 		return ResponseEntity.status(HttpStatus.CREATED).body(CategoryMapper.toCategoryResponse(savedCategory));
 	}
@@ -48,7 +49,7 @@ public class CategoryController {
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<CategoryResponse> update(@PathVariable Long id, @RequestBody CategoryRequest request) {
+	public ResponseEntity<CategoryResponse> update(@PathVariable Long id, @Valid @RequestBody CategoryRequest request) {
 		return categoryService.update(id, CategoryMapper.toCategory(request))
 				.map(category -> ResponseEntity.ok(CategoryMapper.toCategoryResponse(category)))
 				.orElse(ResponseEntity.notFound().build());
