@@ -2,6 +2,7 @@ package dev.rafael.movieflix.controller;
 
 import dev.rafael.movieflix.controller.request.MovieRequest;
 import dev.rafael.movieflix.controller.response.MovieResponse;
+import dev.rafael.movieflix.docs.MovieControllerDoc;
 import dev.rafael.movieflix.entity.Movie;
 import dev.rafael.movieflix.mapper.MovieMapper;
 import dev.rafael.movieflix.service.MovieService;
@@ -16,7 +17,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/flix/movie")
 @RequiredArgsConstructor
-public class MovieController {
+public class MovieController implements MovieControllerDoc {
 
 	private  final MovieService movieService;
 
@@ -32,7 +33,7 @@ public class MovieController {
 	@PostMapping
 	public ResponseEntity<MovieResponse> save(@Valid @RequestBody MovieRequest movieRequest){
 		Movie savedMovie = movieService.save(MovieMapper.toMovie(movieRequest));
-		return ResponseEntity.ok(MovieMapper.toMovieResponse(savedMovie));
+		return ResponseEntity.status(HttpStatus.CREATED).body(MovieMapper.toMovieResponse(savedMovie));
 	}
 
 	@GetMapping("/{id}")
