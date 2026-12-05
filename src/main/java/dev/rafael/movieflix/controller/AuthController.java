@@ -5,6 +5,7 @@ import dev.rafael.movieflix.controller.request.LoginRequest;
 import dev.rafael.movieflix.controller.request.UserRequest;
 import dev.rafael.movieflix.controller.response.LoginResponse;
 import dev.rafael.movieflix.controller.response.UserResponse;
+import dev.rafael.movieflix.docs.AuthControllerDoc;
 import dev.rafael.movieflix.entity.User;
 import dev.rafael.movieflix.exceptions.UsernameOrPasswordInvalidException;
 import dev.rafael.movieflix.mapper.UserMapper;
@@ -24,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/flix/auth")
 @RequiredArgsConstructor
-public class AuthController {
+public class AuthController implements AuthControllerDoc {
 
 	private final UserService userService;
 	private final AuthenticationManager authenticationManager;
